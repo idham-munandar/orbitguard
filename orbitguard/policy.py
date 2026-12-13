@@ -41,7 +41,7 @@ class Policy:
     """All amounts are in XLM. ``None`` disables a limit (not recommended)."""
 
     per_tx_cap: Decimal = Decimal("25")
-    daily_cap: Decimal = Decimal("100")
+    daily_cap: Decimal = Decimal("40")
     approval_threshold: Decimal = Decimal("10")
     max_payments_per_day: int = 20
     # Empty allowlist = allow any destination. Non-empty = only these.

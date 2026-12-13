@@ -31,7 +31,7 @@ Guardrails, all enforced before any signature is produced:
 
 | Rule | Default | Behaviour |
 |---|---|---|
-| Destination allowlist | — | Non-allowlisted addresses are hard-denied, any amount |
+| Destination allowlist | — | When set, non-allowlisted addresses are hard-denied, any amount. An empty allowlist allows any destination (caps still apply) — set one for production use |
 | Per-transaction cap | 25 XLM | Hard deny — human approval cannot override |
 | Rolling 24h cap | 40 XLM | Hard deny, computed from the audit log |
 | Max payments / 24h | 20 | Hard deny (runaway-loop protection) |
@@ -105,6 +105,9 @@ python -m unittest discover -s tests -v
 
 Testnet accounts and transactions from the development run are recorded in
 [`evidence/testnet-run.json`](evidence/testnet-run.json) and verifiable on
+**Note:** the committed evidence file is currently partial — it records the
+friendbot account creations; the guarded-payment transactions are added when
+`python demo.py` completes a full run (it regenerates the file).
 [stellar.expert (testnet)](https://stellar.expert/explorer/testnet) or via
 Horizon (`https://horizon-testnet.stellar.org/transactions/<hash>`).
 Re-running `python demo.py` regenerates the evidence with fresh accounts.

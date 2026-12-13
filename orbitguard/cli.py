@@ -124,7 +124,7 @@ def main(argv: list[str] | None = None) -> int:
 
     p = sub.add_parser("init", help="create agent wallet + policy")
     p.add_argument("--per-tx-cap", default="25")
-    p.add_argument("--daily-cap", default="100")
+    p.add_argument("--daily-cap", default="40")
     p.add_argument("--approval-threshold", default="10")
     p.add_argument("--max-payments-per-day", type=int, default=20)
     p.add_argument("--allow", action="append", help="allowlisted destination (repeatable)")
