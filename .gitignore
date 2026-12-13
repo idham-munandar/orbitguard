@@ -1,0 +1,15 @@
+# Secrets & runtime state — NEVER commit. Testnet keys are generated
+# at runtime and live only inside these directories.
+state/
+state-demo/
+wallet.json
+*.key
+.env
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Internal coordinator notes — not part of the public repo
+TRACKER.md
