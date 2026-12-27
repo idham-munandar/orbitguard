@@ -103,11 +103,11 @@ python -m unittest discover -s tests -v
 
 ## On-chain evidence
 
-Testnet accounts and transactions from the development run are recorded in
-[`evidence/testnet-run.json`](evidence/testnet-run.json) and verifiable on
-**Note:** the committed evidence file is currently partial — it records the
-friendbot account creations; the guarded-payment transactions are added when
-`python demo.py` completes a full run (it regenerates the file).
+Testnet accounts and transactions from a full demo run (27 Dec 2026) are
+recorded in [`evidence/testnet-run.json`](evidence/testnet-run.json): a
+5 XLM payment executed within policy and a 20 XLM payment executed after
+human approval, both verified successful via Horizon, alongside the denied
+stranger / over-cap / over-daily-cap attempts. Verify any hash on
 [stellar.expert (testnet)](https://stellar.expert/explorer/testnet) or via
 Horizon (`https://horizon-testnet.stellar.org/transactions/<hash>`).
 Re-running `python demo.py` regenerates the evidence with fresh accounts.

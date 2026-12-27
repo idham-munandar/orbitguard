@@ -1,1 +1,76 @@
-{"agent_public_key":"GARH5JFL66YCWVLIMQX6Q7H6NERNBUZTHZG3WO3YY2A2GODEIJCBENJ5","audit_chain":"chain intact (3 entries) — wallet_initialized, payment_requested(allow), payment_failed(horizon timeout)","horizon":"https://horizon-testnet.stellar.org","network":"stellar-testnet","policy":{"allowlist":["GAPYX7R7TCFINLNEUE7FHSBBM653OXST7TJLRGBS2UABDSO3EYL45D7L"],"approval_threshold":"10","daily_cap":"40","max_payments_per_day":20,"per_tx_cap":"25"},"run_date_utc":"2026-12-13","status":"partial — accounts created and funded on testnet; first guarded payment submission timed out at Horizon and did not land. Re-run `python demo.py` to regenerate this file with the full scenario.","vendor_public_key":"GAPYX7R7TCFINLNEUE7FHSBBM653OXST7TJLRGBS2UABDSO3EYL45D7L","verified_transactions":[{"explorer":"https://stellar.expert/explorer/testnet/tx/c146a1a79f1e0f85f88524f7815499fc9fdcfe1b826ad607a6641f154b2642f2","successful":true,"tx_hash":"c146a1a79f1e0f85f88524f7815499fc9fdcfe1b826ad607a6641f154b2642f2","what":"vendor account created + funded by friendbot"},{"explorer":"https://stellar.expert/explorer/testnet/tx/7b77ee432b3806d95e3617221494b9d5dbd6795034bdb2c40ea8362d23ffef30","successful":true,"tx_hash":"7b77ee432b3806d95e3617221494b9d5dbd6795034bdb2c40ea8362d23ffef30","what":"agent account created + funded by friendbot (10,000 test XLM)"}]}
+{
+  "network": "stellar-testnet",
+  "horizon": "https://horizon-testnet.stellar.org",
+  "run_at_unix": 1798378793,
+  "agent_public_key": "GBTG4B2UU3RTIZYUW6EXAXRJT3A2WFARMBIIABOCUURIPY7QI6XJLPSF",
+  "vendor_public_key": "GBJGCPTJXM4RECHT2JQ5OVQ4R3RU3KCRWZ2JXTXWG5C4AAHIUIQLQZPQ",
+  "policy": {
+    "per_tx_cap": "25",
+    "daily_cap": "40",
+    "approval_threshold": "10",
+    "max_payments_per_day": 20,
+    "allowlist": [
+      "GBJGCPTJXM4RECHT2JQ5OVQ4R3RU3KCRWZ2JXTXWG5C4AAHIUIQLQZPQ"
+    ]
+  },
+  "steps": [
+    {
+      "step": "pay_api_credits",
+      "status": "executed",
+      "reason": "within_policy",
+      "amount": "5",
+      "destination": "GBJGCPTJXM4RECHT2JQ5OVQ4R3RU3KCRWZ2JXTXWG5C4AAHIUIQLQZPQ",
+      "tx_hash": "67ec349ecd1e1f5f22afdc9af1a13362391db459c62b9e2cb95d75690c3e4e6a"
+    },
+    {
+      "step": "pay_stranger",
+      "status": "denied",
+      "reason": "destination_not_allowlisted",
+      "amount": "5",
+      "destination": "GD5335GGWLJGEMNSDCN2UJML2ASV2YFFP6G52EL6L3BE5BNRMUSIQ25F"
+    },
+    {
+      "step": "pay_too_big",
+      "status": "denied",
+      "reason": "exceeds_per_tx_cap",
+      "amount": "30",
+      "destination": "GBJGCPTJXM4RECHT2JQ5OVQ4R3RU3KCRWZ2JXTXWG5C4AAHIUIQLQZPQ"
+    },
+    {
+      "step": "pay_invoice",
+      "status": "pending_approval",
+      "reason": "above_approval_threshold",
+      "amount": "20",
+      "destination": "GBJGCPTJXM4RECHT2JQ5OVQ4R3RU3KCRWZ2JXTXWG5C4AAHIUIQLQZPQ",
+      "approval_id": "442ff334ba97"
+    },
+    {
+      "step": "approve_invoice",
+      "status": "executed",
+      "reason": "within_policy",
+      "amount": "20",
+      "destination": "GBJGCPTJXM4RECHT2JQ5OVQ4R3RU3KCRWZ2JXTXWG5C4AAHIUIQLQZPQ",
+      "tx_hash": "24b89828a0078fbcad2247d8352327aa6d9673d5948abf4cc90fa2187ed09ed5"
+    },
+    {
+      "step": "pay_over_daily",
+      "status": "denied",
+      "reason": "exceeds_daily_cap",
+      "amount": "20",
+      "destination": "GBJGCPTJXM4RECHT2JQ5OVQ4R3RU3KCRWZ2JXTXWG5C4AAHIUIQLQZPQ"
+    }
+  ],
+  "verified_transactions": [
+    {
+      "tx_hash": "67ec349ecd1e1f5f22afdc9af1a13362391db459c62b9e2cb95d75690c3e4e6a",
+      "successful": true,
+      "ledger": 6471025
+    },
+    {
+      "tx_hash": "24b89828a0078fbcad2247d8352327aa6d9673d5948abf4cc90fa2187ed09ed5",
+      "successful": true,
+      "ledger": 6471026
+    }
+  ],
+  "audit_chain": "chain intact (10 entries)"
+}

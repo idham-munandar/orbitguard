@@ -68,7 +68,13 @@ class StellarWallet:
         builder = TransactionBuilder(
             source_account=source,
             network_passphrase=self.passphrase,
-            base_fee=100,
+            # Max fee per operation (stroops), not the fee necessarily
+            # charged. Testnet is surge-priced by bot traffic (median fee
+            # charged ~22k stroops when checked 27 Dec 2026): at the
+            # 100-stroop minimum a payment queues past its timebounds and
+            # the Horizon POST hangs until timeout, so the guarded payment
+            # never lands. 100k stroops = 0.01 test XLM max per payment.
+            base_fee=100_000,
         ).append_payment_op(
             destination=destination,
             asset=Asset.native(),
